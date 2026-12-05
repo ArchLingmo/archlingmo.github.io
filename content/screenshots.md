@@ -1,5 +1,18 @@
 ## Capturas de tela
 
+![Lingmo Tutor: o curso de inglês do A1 ao C2, com as unidades e a revisão](screenshots/silicio/tutor-course.jpg)
+![Uma unidade do curso: ouvir e ler, blocos, gramática, sons, role-play, 4/3/2 e escrita](screenshots/silicio/tutor-unit.jpg)
+![Lingmo Tutor: estude com os seus próprios livros e documentos](screenshots/silicio/tutor-study.jpg)
+![Lingmo Tutor: perfis de criança e de adulto](screenshots/silicio/tutor-profiles.jpg)
+![Tradução ao vivo: legendas, ouvir dublado, falar traduzido e chamada](screenshots/silicio/translate.jpg)
+![Tradução ao vivo: os modelos são baixados uma vez e rodam sem internet](screenshots/silicio/translate-models.jpg)
+![Estúdio de Voz: as vozes do sistema e as suas](screenshots/silicio/voicestudio.jpg)
+![Estúdio de Voz: crie uma voz pela descrição ou clone uma gravação](screenshots/silicio/voicestudio-create.jpg)
+![Ações de arquivo: a roda de conversão aberta pelo clique direito](screenshots/silicio/fileaction-convert.jpg)
+![Ações de arquivo: o resultado ao lado do original e o aviso na Ilha](screenshots/silicio/fileaction-island.jpg)
+![Ações de arquivo: as configurações](screenshots/silicio/fileaction-settings.jpg)
+![Boas-vindas do Silício](screenshots/silicio/welcome.jpg)
+![Boas-vindas: os papéis de parede, com os do Axo](screenshots/silicio/welcome-wallpapers.jpg)
 ![Perguntar sobre a tela (Meta + S): traduzir uma área da tela, com a IA no seu computador](screenshots/screen-ask.jpg)
 ![Spotlight sugere a ação do app: Relógio › Criar alarme](screenshots/intents-spotlight.jpg)
 ![Fluxo do Assistente em execução, passo a passo](screenshots/assistant-flow-run.jpg)

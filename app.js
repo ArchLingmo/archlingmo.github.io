@@ -474,25 +474,6 @@ async function enhanceFeatures(section) {
   }
 }
 
-// Roadmap: every period (an h3 and its list) becomes a card
-function enhanceRoadmap(section) {
-  const headings = [...section.querySelectorAll("h3")];
-  if (!headings.length)
-    return;
-  const phases = document.createElement("div");
-  phases.className = "phases";
-  headings[0].before(phases);
-  for (const heading of headings) {
-    const card = document.createElement("div");
-    card.className = "card";
-    const list = heading.nextElementSibling;
-    card.append(heading);
-    if (list && list.tagName === "UL")
-      card.append(list);
-    phases.append(card);
-  }
-}
-
 async function loadSections() {
   for (const section of document.querySelectorAll("[data-md]")) {
     try {
@@ -507,8 +488,6 @@ async function loadSections() {
       enhanceVideos(section);
     if (section.classList.contains("features"))
       await enhanceFeatures(section);
-    if (section.classList.contains("roadmap"))
-      enhanceRoadmap(section);
   }
 }
 
@@ -597,7 +576,7 @@ async function renderHomeBlog() {
       ${elementTile(featured)}
       <div class="release-copy">
         <div class="post-meta">${statusTag(featured)}<span>${escapeHtml(t("blog.version", { version: featured.version }))}</span></div>
-        <h2>${escapeHtml(t("release.cta", { name }))}</h2>
+        <h2>${escapeHtml(t(featured.status === "upcoming" ? "release.cta" : "release.ctaCurrent", { name }))}</h2>
         <p>${escapeHtml(text.summary)}</p>
       </div>
       <span class="chevron" aria-hidden="true">›</span>

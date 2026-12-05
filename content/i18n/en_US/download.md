@@ -1,4 +1,4 @@
-## Download
+## How to install
 
 The ISO image is *live*: you can try it without installing and, if you like it, install it from the
 **Install System** icon on the desktop (Calamares installer).
@@ -25,11 +25,3 @@ sudo systemctl enable sddm
 ```
 
 On the login screen, choose the **Lingmo** session.
-
-### Lingmo Messenger for Android
-
-Lingmo's end-to-end encrypted messenger (MLS) on your phone too: the same account and the same
-conversations as on the desktop, and the **nudge** that shakes the other side's screen.
-
-[Download the APK](https://github.com/devalexandre/lingmo-messenger/releases/latest/download/lingmo-messenger.apk) (Android 8 or newer). When you open the file, allow your browser to
-install "unknown apps". Coming soon to the Play Store.

@@ -60,7 +60,7 @@ All of this ships with ArchLingmo today.
 - **Native games**: Zelda: Majora’s Mask (Zelda64Recomp / 2 Ship 2 Harkinian), Super Mario 64 (Ghostship), Star Fox 64 (Starship), Banjo-Kazooie (Banjo: Recompiled). Install from Store → Native games. On first launch, provide a ROM dumped from your own cartridge; packages include no game data.
 - **Screenshot** (Print, Shift + Print and Ctrl + Print): everything Flameshot does (annotation tools, pin to screen, copy, save and command line) and more: "Copy text" with on-device OCR, one-click redaction, smart selection, scrolling capture, presentation mode, editable history and GIF recording
 - **Photos**: your pictures in a library, favorites and folders, with the same thumbnails as the file manager
-- **PDF reader**: page thumbnails, outline, notes and fit to width
+- **Reader**: PDF, EPUB, DOCX, ODT and TXT, with page thumbnails, outline, notes, fit to width and **Listen** with the words highlighted
 - **Column view in Files** (Ctrl + 3) and freedesktop-standard thumbnails, shared with Photos
 
 ### Video: Lingmo Studio
@@ -73,3 +73,15 @@ All of this ships with ArchLingmo today.
 - **Generate cuts**: turns a long video into cuts for Shorts, Reels, TikTok, Kwai, LinkedIn, X and Stories, with each network's recommended length and safe area, the best moments picked by a local AI (Ollama) and a 9:16 reframe that follows the face
 - **Captions** synced word by word with whisper.cpp, on your own computer: nine styles designed for reading (karaoke with the color sweeping across the line, highlighted word, word by word, podcast, neon, high contrast, two speakers…) and export to SRT, VTT and ASS
 - **Cut**: the quick page for assembling a video, with the whole timeline in miniature above the detailed one, smart trim and shortcuts to Generate cuts and Captions
+
+### Learning, translation and voice
+
+- **Lingmo Tutor** with Axo: ask by voice, text, photo or PDF. It teaches with questions and hints instead of handing over the answer, and math is checked by SymPy
+- **Child and adult profiles**: the child profile is protected by the parents' PIN, with a history that stays on the computer and a subject filter
+- **English course from A1 to C2**: a placement test and 40 hand-written units with dialogues, chunks, grammar, sounds, role-play, the 4/3/2 fluency activity and writing with a correction rubric
+- **Study with your own material**: EPUB, PDF, DOCX, ODT and images turn into reading with tap-a-word, summaries, quizzes and answers that cite the page
+- **Live translation** (Meta + Shift + T): subtitles for any video or call, dubbed listening and translated speech. The **Lingmo Translator** microphone carries your translated voice into OBS, Teams and Meet, also with your cloned voice
+- **Voice Studio**: create and clone voices, listen to texts and books and export the audio as mp3, m4a, opus or m4b with chapters, with no watermark
+- **Dictation in any app** (Meta + H): the text appears as you speak
+- **Podcast dubber**: dubs an episode into another language, keeping each speaker's voice
+- **File actions** (Meta + Shift + A): drag a file and tap Shift, Ctrl or Alt to open a wheel with the conversions and tools for that file type (images, video, audio, PDFs and documents). Also in the file manager's right-click menu, with the progress on the Island

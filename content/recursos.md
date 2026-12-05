@@ -51,7 +51,7 @@ Tudo isto já vem no ArchLingmo hoje.
 - **Calendário e tarefas** no E-mail: visão de mês, semana, dia e agenda, eventos que se repetem, lembretes mesmo com o app fechado e sincronização CalDAV (iCloud, Yahoo, Fastmail, Nextcloud). Tarefas de hoje, próximas e atrasadas, e convites de reunião (.ics) com Aceitar, Talvez ou Recusar
 - **Notas** no estilo do Notion: editor em blocos, menu "/", subpáginas, ícones, favoritos, lixeira e busca rápida (Ctrl + K)
 - **Otimizador**: clique em CPU, Memória ou Armazenamento para ver os detalhes: onde foi parar o espaço do disco, pasta por pasta, com sugestões, e os apps que mais usam memória e processador. O botão "Otimizar e Limpar" tira caches, o cache de atualizações, registros antigos e runtimes Flatpak sem uso
-- Gerenciador de **arquivos** com arrastar e soltar e ordenação como no Thunar
+- Gerenciador de **arquivos** com arrastar e soltar, ordenação como no Thunar e **Converter…** no clique direito
 - **Terminal** com tema Dracula no escuro e escolha do shell (bash, zsh, fish…) nas novas preferências, **editor de texto**, **calculadora** e **player de vídeo**
 - **Relógio e alarmes**, **Criador de Mídia USB** para gravar uma ISO no pendrive, **Programas do Windows** (abra um .exe e veja a versão para Linux ou uma alternativa na Loja, ou tente com o Bottles/Wine) e a **Loja de aplicativos** com o Flathub e os repositórios do Arch num só lugar
 - Todos os apps com o mesmo visual Lingmo, no tema claro e no escuro
@@ -60,7 +60,7 @@ Tudo isto já vem no ArchLingmo hoje.
 - **Jogos nativos**: Zelda: Majora’s Mask (Zelda64Recomp / 2 Ship 2 Harkinian), Super Mario 64 (Ghostship), Star Fox 64 (Starship), Banjo-Kazooie (Banjo: Recompiled). Instale pela Loja → Jogos nativos. Na primeira abertura, forneça a ROM extraída do seu próprio cartucho; os pacotes não incluem dados dos jogos.
 - **Captura de tela** (Print, Shift + Print e Ctrl + Print): tudo o que o Flameshot faz (ferramentas de anotação, fixar na tela, copiar, salvar e linha de comando) e mais: "Copiar texto" com OCR no próprio computador, ocultar dados num clique, seleção inteligente, captura com rolagem, modo apresentação, histórico editável e gravação em GIF
 - **Fotos**: suas imagens em biblioteca, favoritos e pastas, com as mesmas miniaturas do gerenciador de arquivos
-- **Leitor de PDF**: miniaturas das páginas, sumário, notas e ajuste à largura
+- **Leitor**: PDF, EPUB, DOCX, ODT e TXT, com miniaturas das páginas, sumário, notas, ajuste à largura e **Ouvir** com as palavras destacadas
 - **Arquivos em colunas** (Ctrl + 3) e miniaturas no padrão freedesktop, compartilhadas com o Fotos
 
 ### Vídeo: Lingmo Studio
@@ -73,3 +73,15 @@ Tudo isto já vem no ArchLingmo hoje.
 - **Gerar cortes**: transforma um vídeo longo em cortes para Shorts, Reels, TikTok, Kwai, LinkedIn, X e Stories, com a duração e a área segura recomendadas por cada rede, os melhores trechos escolhidos por uma IA local (Ollama) e o enquadramento 9:16 seguindo o rosto
 - **Legendas** sincronizadas palavra por palavra com o whisper.cpp, no seu computador: nove estilos pensados para a leitura (karaokê com a cor varrendo a frase, palavra destacada, palavra a palavra, podcast, neon, alto contraste, duas pessoas falando…) e exportação em SRT, VTT e ASS
 - **Corte**: a página rápida para montar o vídeo, com a linha do tempo inteira em miniatura acima da detalhada, aparar inteligente e atalhos para Gerar cortes e Legendas
+
+### Aprender, traduzir e voz
+
+- **Lingmo Tutor** com o Axo: pergunte por voz, texto, foto ou PDF. Ele ensina com perguntas e dicas em vez de entregar a resposta, e as contas são conferidas pelo SymPy
+- **Perfis de criança e de adulto**: o de criança fica protegido pelo PIN dos pais, com histórico só no computador e filtro de assuntos
+- **Curso de inglês do A1 ao C2**: teste de nível e 40 unidades escritas à mão, com diálogos, blocos, gramática, sons, role-play, a atividade 4/3/2 de fluência e redação com critérios de correção
+- **Estude com o seu material**: livros e documentos em EPUB, PDF, DOCX, ODT e imagens viram leitura com toque na palavra, resumos, quiz e respostas com a página citada
+- **Tradução ao vivo** (Meta + Shift + T): legendas de qualquer vídeo ou chamada, ouvir dublado e falar traduzido. O microfone **Lingmo Tradutor** leva a sua voz traduzida para o OBS, o Teams e o Meet, também com a sua voz clonada
+- **Estúdio de Voz**: crie e clone vozes, ouça textos e livros e exporte o áudio em mp3, m4a, opus ou m4b com capítulos, sem marca d'água
+- **Ditado em qualquer app** (Meta + H): o texto aparece enquanto você fala
+- **Dublador de Podcasts**: dubla um episódio para outro idioma mantendo a voz de cada pessoa
+- **Ações de arquivo** (Meta + Shift + A): arraste um arquivo e toque Shift, Ctrl ou Alt para abrir uma roda com as conversões e ferramentas daquele tipo de arquivo (imagens, vídeos, áudios, PDFs e documentos). Também no clique direito do gerenciador de arquivos, com o progresso na Ilha

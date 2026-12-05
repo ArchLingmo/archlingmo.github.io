@@ -1,5 +1,18 @@
 ## Screenshots
 
+![Lingmo Tutor: the English course from A1 to C2, with the units and review](screenshots/silicio/tutor-course.jpg)
+![A course unit: listen and read, chunks, grammar, sounds, role-play, 4/3/2 and writing](screenshots/silicio/tutor-unit.jpg)
+![Lingmo Tutor: study with your own books and documents](screenshots/silicio/tutor-study.jpg)
+![Lingmo Tutor: child and adult profiles](screenshots/silicio/tutor-profiles.jpg)
+![Live translation: subtitles, dubbed listening, translated speech and calls](screenshots/silicio/translate.jpg)
+![Live translation: the models download once and run offline](screenshots/silicio/translate-models.jpg)
+![Voice Studio: the system voices and your own](screenshots/silicio/voicestudio.jpg)
+![Voice Studio: create a voice from a description or clone a recording](screenshots/silicio/voicestudio-create.jpg)
+![File actions: the convert wheel opened from the right-click menu](screenshots/silicio/fileaction-convert.jpg)
+![File actions: the result next to the original and the Island notice](screenshots/silicio/fileaction-island.jpg)
+![File actions: the settings](screenshots/silicio/fileaction-settings.jpg)
+![The Silicon welcome](screenshots/silicio/welcome.jpg)
+![Welcome: the wallpapers, including Axo's](screenshots/silicio/welcome-wallpapers.jpg)
 ![Ask about the screen (Meta + S): translating an area of the screen with the AI on your computer](screenshots/screen-ask.jpg)
 ![Spotlight suggests an app action: Clock › Create alarm](screenshots/intents-spotlight.jpg)
 ![An Assistant flow running, step by step](screenshots/assistant-flow-run.jpg)

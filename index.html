@@ -43,7 +43,6 @@
       <a href="#recursos" data-i18n="nav.features">Recursos</a>
       <a href="#capturas" data-i18n="nav.screenshots">Capturas</a>
       <a href="#/blog" data-i18n="nav.blog">Novidades</a>
-      <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
       <a href="#comunidade" data-i18n="nav.community">Comunidade</a>
       <a href="#download" class="links-download" data-i18n="nav.download">Download</a>
     </nav>
@@ -78,6 +77,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10h5l-6 6-6-6h5V3h2v7Zm-9 9h16v-7h2v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-8h2v7Z"/></svg>
             <span data-i18n="button.download">Baixar ISO</span>
           </a>
+          <a class="button button-apk" href="https://github.com/devalexandre/lingmo-messenger/releases/latest/download/lingmo-messenger.apk">
+            <img src="assets/apps/messenger.svg" alt="">
+            <span data-i18n="button.apk">Messenger para Android</span>
+          </a>
           <a class="button" href="#/blog" data-i18n="button.whatsnew">O que há de novo</a>
         </div>
         <p id="iso-meta" class="meta"></p>
@@ -89,7 +92,7 @@
           <div class="mock-bar glass">
             <span class="mock-bar-start">
               <img src="assets/mark.svg" alt="">
-              <b data-i18n="mock.app">Celular e dispositivos</b>
+              <b data-i18n="mock.app">Tutor</b>
             </span>
             <span class="mock-bar-end">
               <svg viewBox="0 0 24 24"><path d="M12 18.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM2 8.8a14.5 14.5 0 0 1 20 0l-1.4 1.5a12.5 12.5 0 0 0-17.2 0L2 8.8Zm3.5 3.5a9.5 9.5 0 0 1 13 0l-1.4 1.4a7.5 7.5 0 0 0-10.2 0l-1.4-1.4Zm3.5 3.5a4.5 4.5 0 0 1 6 0l-1.4 1.4a2.5 2.5 0 0 0-3.2 0L9 15.8Z"/></svg>
@@ -107,12 +110,13 @@
             <span class="island-progress"><span></span></span>
           </div>
           <div class="mock-window">
-            <img src="screenshots/silicio/phone-devices.jpg" alt="" data-light="screenshots/silicio/phone-devices.jpg" data-dark="screenshots/silicio/phone-devices-dark.jpg">
+            <img src="screenshots/silicio/tutor-window.jpg" alt="">
           </div>
           <div class="mock-dock glass">
             <img src="assets/apps/launcher.png" alt="">
             <img src="assets/apps/filemanager.png" alt="">
             <img src="assets/apps/assistant.png" alt="">
+            <img src="assets/apps/tutor.png" alt="">
             <img src="assets/apps/studio.png" alt="">
             <img src="assets/apps/mail.png" alt="">
             <img src="assets/apps/notes.png" alt="">
@@ -132,59 +136,102 @@
         <p data-i18n="highlights.lead">Cada parte do ArchLingmo usa o mesmo material, os mesmos ícones e as mesmas animações.</p>
       </header>
       <div class="bento">
-        <article class="card card-wide card-glass">
+        <article class="card card-half">
+          <figure class="card-shot"><img src="screenshots/silicio/glass-desktop.jpg" data-light="screenshots/silicio/glass-desktop.jpg" data-dark="screenshots/silicio/glass-desktop-dark.jpg" alt="" loading="lazy" data-zoom></figure>
           <div class="card-text">
+            <img class="app-icon" src="assets/apps/settings.png" alt="">
             <span class="tag" data-i18n="tag.silicon">Novo no Silício</span>
             <h3 data-i18n="hl.glass.title">Vidro Lingmo e Ilha</h3>
             <p data-i18n="hl.glass.text"></p>
           </div>
-          <figure class="card-shot">
-            <img src="screenshots/silicio/glass-desktop.jpg" data-light="screenshots/silicio/glass-desktop.jpg" data-dark="screenshots/silicio/glass-desktop-dark.jpg" alt="" loading="lazy" data-zoom>
-            <img class="card-float" src="screenshots/silicio/island.jpg" alt="" loading="lazy" data-zoom>
-          </figure>
         </article>
-        <article class="card">
-          <img class="app-icon" src="assets/apps/assistant.png" alt="">
-          <span class="tag" data-i18n="tag.silicon">Novo no Silício</span>
-          <h3 data-i18n="hl.ai.title">Assistente com fluxos, agentes e voz</h3>
-          <p data-i18n="hl.ai.text"></p>
-        </article>
-        <article class="card">
-          <img class="app-icon" src="assets/apps/studio.png" alt="">
-          <span class="tag" data-i18n="tag.silicon">Novo no Silício</span>
-          <h3 data-i18n="hl.studio.title">Lingmo Studio</h3>
-          <p data-i18n="hl.studio.text"></p>
-          <img class="card-thumb" src="screenshots/features/studio-cuts.jpg" alt="" loading="lazy" data-zoom="screenshots/studio-cuts.jpg">
-        </article>
-        <article class="card">
-          <img class="app-icon" src="assets/apps/winrun.png" alt="">
-          <h3 data-i18n="hl.boxes.title">Caixas de segurança</h3>
-          <p data-i18n="hl.boxes.text"></p>
-        </article>
-        <article class="card card-apps">
-          <h3 data-i18n="hl.apps.title">Apps Lingmo</h3>
-          <p data-i18n="hl.apps.text"></p>
-          <div class="icon-grid" aria-hidden="true">
-            <img src="assets/apps/mail.png" alt=""><img src="assets/apps/notes.png" alt="">
-            <img src="assets/apps/photos.png" alt=""><img src="assets/apps/reader.png" alt="">
-            <img src="assets/apps/camera.png" alt=""><img src="assets/apps/optimizer.png" alt="">
-            <img src="assets/apps/clock.png" alt=""><img src="assets/apps/calculator.png" alt="">
-            <img src="assets/apps/screenshot.png" alt=""><img src="assets/apps/texteditor.png" alt="">
-            <img src="assets/apps/videoplayer.png" alt=""><img src="assets/apps/automator.png" alt="">
+        <article class="card card-half">
+          <figure class="card-shot"><img src="screenshots/silicio/tutor-course.jpg" alt="" loading="lazy" data-zoom></figure>
+          <div class="card-text">
+            <img class="app-icon" src="assets/apps/tutor.png" alt="">
+            <span class="tag" data-i18n="tag.silicon">Novo no Silício</span>
+            <h3 data-i18n="hl.tutor.title">Lingmo Tutor com o Axo</h3>
+            <p data-i18n="hl.tutor.text"></p>
           </div>
         </article>
-        <article class="card card-wide card-full card-flip">
+        <article class="card ">
+          <figure class="card-shot"><img src="screenshots/features/assistant-flows.jpg" alt="" loading="lazy" data-zoom="screenshots/assistant-flow-run.jpg"></figure>
           <div class="card-text">
+            <img class="app-icon" src="assets/apps/assistant.png" alt="">
+            <span class="tag" data-i18n="tag.silicon">Novo no Silício</span>
+            <h3 data-i18n="hl.ai.title">Assistente com fluxos, agentes e voz</h3>
+            <p data-i18n="hl.ai.text"></p>
+          </div>
+        </article>
+        <article class="card ">
+          <figure class="card-shot"><img src="screenshots/features/translate.jpg" alt="" loading="lazy" data-zoom="screenshots/silicio/translate.jpg"></figure>
+          <div class="card-text">
+            <img class="app-icon" src="assets/apps/translate.png" alt="">
+            <span class="tag" data-i18n="tag.silicon">Novo no Silício</span>
+            <h3 data-i18n="hl.translate.title">Tradução ao vivo</h3>
+            <p data-i18n="hl.translate.text"></p>
+          </div>
+        </article>
+        <article class="card ">
+          <figure class="card-shot"><img src="screenshots/features/voicestudio.jpg" alt="" loading="lazy" data-zoom="screenshots/silicio/voicestudio.jpg"></figure>
+          <div class="card-text">
+            <img class="app-icon" src="assets/apps/voicestudio.png" alt="">
+            <span class="tag" data-i18n="tag.silicon">Novo no Silício</span>
+            <h3 data-i18n="hl.voice.title">Estúdio de Voz</h3>
+            <p data-i18n="hl.voice.text"></p>
+          </div>
+        </article>
+        <article class="card ">
+          <figure class="card-shot"><img src="screenshots/silicio/fileaction-tools.jpg" alt="" loading="lazy" data-zoom></figure>
+          <div class="card-text">
+            <img class="app-icon" src="assets/apps/fileaction.png" alt="">
+            <span class="tag" data-i18n="tag.silicon">Novo no Silício</span>
+            <h3 data-i18n="hl.files.title">Ações de arquivo</h3>
+            <p data-i18n="hl.files.text"></p>
+          </div>
+        </article>
+        <article class="card ">
+          <figure class="card-shot"><img src="screenshots/features/studio-cuts.jpg" alt="" loading="lazy" data-zoom="screenshots/studio-cuts.jpg"></figure>
+          <div class="card-text">
+            <img class="app-icon" src="assets/apps/studio.png" alt="">
+            <span class="tag" data-i18n="tag.silicon">Novo no Silício</span>
+            <h3 data-i18n="hl.studio.title">Lingmo Studio</h3>
+            <p data-i18n="hl.studio.text"></p>
+          </div>
+        </article>
+        <article class="card ">
+          <figure class="card-shot"><img src="screenshots/silicio/phone-send.jpg" alt="" loading="lazy" data-zoom></figure>
+          <div class="card-text">
+            <img class="app-icon" src="assets/apps/phone.svg" alt="">
             <span class="tag" data-i18n="tag.silicon">Novo no Silício</span>
             <h3 data-i18n="hl.phone.title">Celular ↔ PC</h3>
             <p data-i18n="hl.phone.text"></p>
             <h3 data-i18n="hl.continuity.title">Um teclado e um mouse para todos</h3>
             <p data-i18n="hl.continuity.text"></p>
           </div>
-          <figure class="card-shot">
-            <img src="screenshots/silicio/phone-send.jpg" alt="" loading="lazy" data-zoom>
-            <img class="card-float" src="screenshots/silicio/continuity.jpg" alt="" loading="lazy" data-zoom>
-          </figure>
+        </article>
+        <article class="card card-half card-row">
+          <div class="card-text">
+            <img class="app-icon" src="assets/apps/winrun.png" alt="">
+            <h3 data-i18n="hl.boxes.title">Caixas de segurança</h3>
+            <p data-i18n="hl.boxes.text"></p>
+          </div>
+          <div class="format-grid" aria-hidden="true">
+            <span>.exe</span><span>.deb</span><span>.rpm</span><span>AppImage</span><span>.apk</span>
+          </div>
+        </article>
+        <article class="card card-half card-row">
+          <div class="card-text">
+            <img class="app-icon" src="assets/apps/store.png" alt="">
+            <h3 data-i18n="hl.apps.title">Apps Lingmo</h3>
+            <p data-i18n="hl.apps.text"></p>
+          </div>
+          <div class="icon-grid" aria-hidden="true">
+            <img src="assets/apps/mail.png" alt=""><img src="assets/apps/notes.png" alt="">
+            <img src="assets/apps/photos.png" alt=""><img src="assets/apps/reader.png" alt="">
+            <img src="assets/apps/camera.png" alt=""><img src="assets/apps/optimizer.png" alt="">
+            <img src="assets/apps/clock.png" alt=""><img src="assets/apps/calculator.png" alt="">
+          </div>
         </article>
       </div>
     </section>
@@ -234,19 +281,25 @@
       <div class="post-grid" id="home-posts"></div>
     </section>
 
-    <section id="roadmap" class="block roadmap" data-md="content/roadmap.md"></section>
 
-    <div class="block download-grid">
-      <section id="download" class="card prose download" data-md="content/download.md"></section>
-      <div class="download-side">
-        <div class="card download-card">
-          <img class="app-icon" src="assets/mark.svg" alt="">
-          <h3 id="download-title">ArchLingmo</h3>
-          <p class="meta" id="iso-meta-2"></p>
-          <a id="download-button-2" class="button primary" href="#download" data-i18n="button.download">Baixar ISO</a>
-        </div>
-        <section id="requisitos" class="card prose requirements" data-md="content/requisitos.md"></section>
+    <div class="block download-grid" id="download">
+      <header class="block-head download-head">
+        <h2 data-i18n="nav.download">Download</h2>
+      </header>
+      <div class="card download-card">
+        <img class="app-icon" src="assets/mark.svg" alt="">
+        <h3 id="download-title">ArchLingmo</h3>
+        <p class="meta" id="iso-meta-2"></p>
+        <a id="download-button-2" class="button primary" href="#download" data-i18n="button.download">Baixar ISO</a>
       </div>
+      <div class="card download-card">
+        <img class="app-icon" src="assets/apps/messenger.svg" alt="">
+        <h3 data-i18n="dl.messenger.title">Lingmo Messenger para Android</h3>
+        <p class="meta" data-i18n="dl.messenger.meta">Criptografia de ponta a ponta · Android 8 ou mais novo</p>
+        <a class="button primary" href="https://github.com/devalexandre/lingmo-messenger/releases/latest/download/lingmo-messenger.apk" data-i18n="dl.messenger.button">Baixar APK</a>
+      </div>
+      <section class="card prose download" data-md="content/download.md"></section>
+      <section id="requisitos" class="card prose requirements" data-md="content/requisitos.md"></section>
     </div>
 
     <section class="block community" id="comunidade">

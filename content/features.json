@@ -320,6 +320,52 @@
         "image": "screenshots/features/studio-cut-page.jpg",
         "full": "screenshots/studio-cut-page.jpg"
       }
+    ],
+    [
+      {
+        "icon": "user-smile",
+        "color": "#FF2D55",
+        "image": "screenshots/features/tutor-course.jpg",
+        "full": "screenshots/silicio/tutor-course.jpg"
+      },
+      {
+        "icon": "hand-heart",
+        "color": "#FF9500"
+      },
+      {
+        "icon": "global",
+        "color": "#FF3B30"
+      },
+      {
+        "icon": "file-pdf-2",
+        "color": "#007AFF"
+      },
+      {
+        "icon": "closed-captioning",
+        "color": "#5856D6",
+        "image": "screenshots/features/translate.jpg",
+        "full": "screenshots/silicio/translate.jpg"
+      },
+      {
+        "icon": "mic-ai",
+        "color": "#AF52DE",
+        "image": "screenshots/features/voicestudio.jpg",
+        "full": "screenshots/silicio/voicestudio.jpg"
+      },
+      {
+        "icon": "equalizer-3",
+        "color": "#34C759"
+      },
+      {
+        "icon": "record-circle",
+        "color": "#FF9500"
+      },
+      {
+        "icon": "folder-transfer",
+        "color": "#007AFF",
+        "image": "screenshots/features/fileaction.jpg",
+        "full": "screenshots/silicio/fileaction-convert.jpg"
+      }
     ]
   ]
 }
