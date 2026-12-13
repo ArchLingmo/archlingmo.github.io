@@ -123,6 +123,17 @@ h1 span { display: block; color: #BDEBFF; }
 .btn.blue { background: var(--blue); color: #fff; margin-top: 20px; }
 .btn small { font-weight: 500; opacity: 0.9; }
 
+/* --- promo video --- */
+#video { padding-top: clamp(48px, 8vw, 88px); text-align: center; }
+#video p { margin-inline: auto; max-width: 60ch; }
+.promo { display: block; margin: 24px auto 0; height: auto; background: var(--night); border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.promo.wide { width: 100%; aspect-ratio: 16 / 9; }
+.promo.tall { display: none; width: min(360px, 100%); aspect-ratio: 9 / 16; }
+@media (orientation: portrait) and (max-width: 700px) {
+  .promo.wide { display: none; }
+  .promo.tall { display: block; }
+}
+
 /* --- what it does --- */
 #conhecer { padding-block: clamp(48px, 8vw, 88px); }
 figure { margin: 0; }

@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="O Axo, um axolote azul de fones de ouvido, ao lado do nome do app">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Nothing here comes from another site: no web fonts, no scripts, no trackers -->
-  <link rel="stylesheet" href="home.css?v=2026121201">
+  <link rel="stylesheet" href="home.css?v=2026121301">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -31,6 +31,7 @@
         <span>Axo</span>
       </a>
       <nav aria-label="Seções">
+        <a href="#video">Vídeo</a>
         <a href="#conhecer">Conhecer</a>
         <a href="#privacidade">Privacidade</a>
         <a href="#baixar">Baixar</a>
@@ -54,6 +55,22 @@
   </div>
 
   <main id="conteudo">
+    <section class="wrap" id="video" aria-labelledby="video-titulo">
+      <h2 id="video-titulo">O Axo em um minuto e meio</h2>
+      <p>Telas de verdade do app, com contas de exemplo. Tem legenda; o vídeo só carrega quando você der o play.</p>
+      <!-- Served from this site, not a video platform: no tracking. Only one of the two is shown, by orientation. -->
+      <video class="promo wide" controls preload="none" playsinline width="1920" height="1080" poster="video/capa.webp">
+        <source src="video/axo-promo.mp4" type="video/mp4">
+        <track kind="captions" src="video/legendas.vtt" srclang="pt-BR" label="Português" default>
+        <a href="video/axo-promo.mp4">Baixar o vídeo do Axo (MP4, 11 MB)</a>
+      </video>
+      <video class="promo tall" controls preload="none" playsinline width="1080" height="1920" poster="video/capa-vertical.webp">
+        <source src="video/axo-promo-vertical.mp4" type="video/mp4">
+        <track kind="captions" src="video/legendas.vtt" srclang="pt-BR" label="Português" default>
+        <a href="video/axo-promo-vertical.mp4">Baixar o vídeo do Axo (MP4, 8 MB)</a>
+      </video>
+    </section>
+
     <section class="wrap" id="conhecer">
       <figure class="window">
         <img src="img/conversa-linux.webp" width="1600" height="1098" loading="lazy"
