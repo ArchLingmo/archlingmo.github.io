@@ -209,7 +209,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 @media (max-width: 520px) {
   body { font-size: 17px; }
   .top nav { gap: 16px; }
-  .top nav a:first-child { display: none; }
+  .top nav a:not(:nth-last-child(-n+2)) { display: none; } /* phones: Download + language */
   .btn { width: 100%; justify-content: center; }
   .pair article { grid-template-columns: 84px minmax(0, 1fr); column-gap: 18px; }
   .pair img { width: 84px; height: 84px; }
