@@ -135,7 +135,18 @@ h1 span { display: block; color: #BDEBFF; }
 }
 
 /* --- what it does --- */
-#conhecer { padding-block: clamp(48px, 8vw, 88px); }
+#conhecer, #features { padding-block: clamp(48px, 8vw, 88px); }
+
+/* the games */
+.games-sec { padding-block: 0 clamp(56px, 8vw, 96px); }
+.games { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.games li { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 16px; align-items: center;
+  padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+.games img { grid-row: 1 / 3; width: 72px; height: 72px; }
+.games h3 { align-self: end; font-size: 19px; }
+.games p { align-self: start; margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+.games .new { position: absolute; top: -10px; inset-inline-end: 14px; padding: 2px 10px; border-radius: 99px;
+  background: var(--pink); color: #fff; font-size: 13px; font-weight: 700; }
 figure { margin: 0; }
 .window img { width: 100%; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow); }
 .phone { justify-self: center; }
@@ -202,6 +213,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 
 @media (max-width: 860px) {
   .hero-in, .row, .flip, .split, .get, .pair { grid-template-columns: minmax(0, 1fr); }
+  .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-text { padding-block: 28px 8px; }
   .hero-axo { margin-top: 44px; }
   .hero-axo img { width: min(320px, 82%); }
@@ -213,6 +225,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   .btn { width: 100%; justify-content: center; }
   .pair article { grid-template-columns: 84px minmax(0, 1fr); column-gap: 18px; }
   .pair img { width: 84px; height: 84px; }
+  .games { grid-template-columns: minmax(0, 1fr); }
   .know { align-items: flex-start; gap: 18px; }
   .know img { width: 84px; }
 }

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<defs><clipPath id="c"><rect width="192" height="192" rx="44"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="192" height="192" fill="#7cc46a"/>
+<path d="M0 82h192v28H0z" fill="#3f9bd6"/>
+<path d="M0 86h192v4H0z" fill="#8fd0f5" opacity=".7"/>
+<path d="M34 76h28v40H34zM130 76h28v40h-28z" fill="#b9864f"/>
+<path d="M34 80h28v4H34zM34 92h28v4H34zM34 104h28v4H34zM130 80h28v4h-28zM130 92h28v4h-28zM130 104h28v4h-28z" fill="#8f6338"/>
+<circle cx="96" cy="28" r="20" fill="#d94b4b"/><circle cx="96" cy="28" r="12" fill="#fff6ea"/>
+<circle cx="96" cy="164" r="20" fill="#3d6fd1"/><circle cx="96" cy="164" r="12" fill="#fff6ea"/>
+<g transform="translate(96 132)">
+<path d="M-30 -8c-10-6-16-14-14-20M-30 2c-14 0-20-6-22-12M30 -8c10-6 16-14 14-20M30 2c14 0 20-6 22-12" stroke="#e86f9a" stroke-width="7" stroke-linecap="round" fill="none"/>
+<ellipse rx="34" ry="26" fill="#f7a8c4"/>
+<circle cx="-13" cy="-4" r="5" fill="#2b2030"/><circle cx="13" cy="-4" r="5" fill="#2b2030"/>
+<circle cx="-11" cy="-6" r="1.6" fill="#fff"/><circle cx="15" cy="-6" r="1.6" fill="#fff"/>
+<path d="M-9 8q9 7 18 0" stroke="#2b2030" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+</g>
+</svg>
