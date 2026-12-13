@@ -48,6 +48,19 @@
 .axo-doc .prose h3 { margin: 22px 0 8px; font-size: 18px; }
 .axo-doc .prose > p:first-of-type { font-size: 17px; }
 
+.axo-doc .prose table {
+  display: block; overflow-x: auto;
+  width: 100%; margin: 14px 0 18px;
+  border-collapse: collapse; font-size: 15px;
+}
+.axo-doc .prose th, .axo-doc .prose td {
+  padding: 9px 12px; text-align: left; vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+.axo-doc .prose th { font-weight: 600; white-space: nowrap; }
+.axo-doc .prose td:first-child { min-width: 11em; }
+.axo-doc .prose pre { overflow-x: auto; }
+
 @media (max-width: 860px) {
   .axo-doc-body { grid-template-columns: minmax(0, 1fr); }
   .axo-toc { position: static; }

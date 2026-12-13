@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axo Games SDK: build a mini-game for Axo</title>
+  <meta name="description" content="How to build an HTML5 mini-game for Axo: package, manifest, SDK API, live matches, isolation and security.">
+  <meta name="theme-color" content="#F3F4F9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1C1D" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/apps/messenger.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="pt-BR" href="sdk.html">
+  <link rel="alternate" hreflang="en" href="sdk-en.html">
+  <!-- Nothing from other sites: no web fonts, no scripts, no trackers.
+       Source: lingmo-messenger/docs/games-sdk.md; keep both in sync when the SDK changes -->
+  <link rel="stylesheet" href="../style.css?v=2026102402">
+  <link rel="stylesheet" href="axo.css?v=2026121302">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar glass">
+    <a class="brand" href="../">
+      <img src="../assets/archlingmo-symbol.svg" alt="" width="22" height="22">
+      <span>ArchLingmo</span>
+    </a>
+    <nav class="links">
+      <a href="en.html">Axo</a>
+    </nav>
+    <div class="tray">
+      <a class="button subtle" href="sdk.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+    </div>
+  </header>
+
+  <main id="content" class="axo-doc">
+    <header class="axo-doc-head">
+      <img class="app-icon" src="../assets/apps/messenger.svg" alt="">
+      <h1>Axo Games SDK</h1>
+      <p class="meta">SDK version 1 · last updated <time datetime="2026-12-13">2026-12-13</time></p>
+    </header>
+    <div class="axo-doc-body">
+      <nav class="card axo-toc" aria-label="On this page">
+        <b>On this page</b>
+        <ol>
+          <li><a href="#package">The game package</a></li>
+          <li><a href="#manifest">The manifest</a></li>
+          <li><a href="#security">What a game can and can't do</a></li>
+          <li><a href="#api">The API</a></li>
+          <li><a href="#example">A minimal game</a></li>
+          <li><a href="#live">Live matches</a></li>
+          <li><a href="#scores">Scores and rankings</a></li>
+          <li><a href="#kit">Optional UI kit</a></li>
+          <li><a href="#submit">Submitting your game</a></li>
+        </ol>
+      </nav>
+      <article class="card prose">
+        <p>Axo mini-games are HTML5 pages that run inside the app, on the desktop and on
+        Android, like the farm, the pond, the snack bar, Checkers, Chess and Axo Arena. A game
+        has no network and no access to the player's account: everything goes through the app
+        via the SDK, and the app decides what is allowed.</p>
+
+        <h2 id="package">1. The game package</h2>
+        <p>A game is a folder with everything it uses. Nothing comes from the internet.</p>
+<pre tabindex="0"><code>my-game/
+  manifest.json
+  index.html          the entry page
+  axo-games-sdk.js    a copy of the SDK
+  icon.png            192×192
+  ...                 your .js, .css, images and sounds</code></pre>
+        <p>Load the SDK before your code, always from separate files (inline scripts and
+        styles are blocked):</p>
+<pre tabindex="0"><code>&lt;script src="axo-games-sdk.js"&gt;&lt;/script&gt;
+&lt;script src="game.js"&gt;&lt;/script&gt;</code></pre>
+
+        <h2 id="manifest">2. The manifest</h2>
+<pre tabindex="0"><code>{
+  "id": "my-game",
+  "name": "Meu Jogo",
+  "name_en": "My Game",
+  "version": "1.0.0",
+  "sdk": 1,
+  "icon": "icon.png",
+  "entry": "index.html",
+  "permissions": ["friends"],
+  "scoring": "client",
+  "author": "Your name"
+}</code></pre>
+        <ul>
+          <li><code>id</code>: lowercase letters, digits, <code>-</code> and <code>_</code>, up to
+          40 characters. It's also the ranking key.</li>
+          <li><code>name</code> is the Portuguese name and <code>name_en</code> the English one.
+          Game search looks in both.</li>
+          <li><code>permissions</code>: <code>"friends"</code> unlocks the friend list;
+          <code>"match"</code> unlocks live matches. Ask only for what the game uses.</li>
+          <li><code>scoring</code>: <code>"client"</code> (the game sends the score) or
+          <code>"server"</code> (the server computes points from the game's rules).</li>
+        </ul>
+
+        <h2 id="security">3. What a game can and can't do</h2>
+        <p>Each game runs isolated, in an origin of its own. The isolation also holds for anyone
+        who opens a console and runs code in the page: from inside a game, nothing is reachable
+        beyond what the SDK offers.</p>
+        <table>
+          <thead><tr><th>A game can't</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Reach the internet (<code>fetch</code>, WebSocket, outside images or scripts)</td>
+                <td>The page is served with a CSP that blocks every connection, and the app refuses any request outside the package.</td></tr>
+            <tr><td>See the session token, passwords, keys or environment variables</td>
+                <td>None of that enters the page. The app makes the authenticated calls itself and returns only the result.</td></tr>
+            <tr><td>Read messages, contacts or files</td>
+                <td>There's no call for that. <code>getFriends()</code> returns only @handle, name and badge, and only with the <code>"friends"</code> permission.</td></tr>
+            <tr><td>Call other account routes</td>
+                <td><code>api()</code> only reaches <code>/v1/games/&lt;game id&gt;/…</code>, with <code>GET</code> or <code>POST</code>; paths with <code>..</code> are refused.</td></tr>
+            <tr><td>Run code built from strings (<code>eval</code>), inline scripts, iframes or forms</td>
+                <td>Blocked by the CSP.</td></tr>
+            <tr><td>Store data on the device (cookies, <code>localStorage</code>)</td>
+                <td>Turned off. Progress lives on the server, through the game's API.</td></tr>
+            <tr><td>See other games or the app itself, open windows or leave the page</td>
+                <td>Each game has its own origin; navigation and new windows are refused.</td></tr>
+            <tr><td>Use the camera, microphone, location or notifications</td>
+                <td>Every browser permission request is denied.</td></tr>
+            <tr><td>Open the app's remote debugging console</td>
+                <td>On the desktop, from version 0.14, the app ignores Chromium's remote debugging switches (environment variables and command line). On Android, WebView debugging is off in published builds.</td></tr>
+          </tbody>
+        </table>
+        <p>The bridge to the app runs in a separate JavaScript world that the game's code can't
+        see; the game only gets a message channel (<code>MessagePort</code>), and the app checks
+        every request. Even so, every game is reviewed before it ships with Axo (see
+        <a href="#submit">submitting your game</a>).</p>
+
+        <h2 id="api">4. The API</h2>
+        <p>Everything lives in <code>window.AxoGames</code> and returns a Promise. Errors reject
+        with <code>{message, code}</code>.</p>
+        <table>
+          <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>ready()</code></td><td>Starts talking to the app. Returns <code>{sdk, game, lang, dark, launch, permissions}</code>; <code>dark</code> tells whether the app uses the dark theme.</td></tr>
+            <tr><td><code>getPlayer()</code></td><td><code>{handle, name, badge}</code> of the player.</td></tr>
+            <tr><td><code>getFriends()</code></td><td><code>[{handle, name, badge}]</code>. Needs <code>"friends"</code>.</td></tr>
+            <tr><td><code>api(method, path, body?)</code></td><td>Calls your game's API on the server (<code>"/plant"</code> becomes <code>/v1/games/&lt;id&gt;/plant</code>).</td></tr>
+            <tr><td><code>getRanking({scope, period})</code></td><td>Friends or global ranking (<code>scope</code>: <code>friends</code> or <code>global</code>), all-time or this week (<code>period</code>: <code>all</code> or <code>week</code>).</td></tr>
+            <tr><td><code>submitScore(n)</code></td><td>Sends a score. Only for <code>"scoring": "client"</code> games.</td></tr>
+            <tr><td><code>openProfile(handle)</code></td><td>Opens that person's profile in Axo.</td></tr>
+            <tr><td><code>close()</code></td><td>Closes the game.</td></tr>
+            <tr><td><code>onBack(fn)</code></td><td>Back button or gesture: <code>fn()</code> returns <code>true</code> if the game handled it (for example, closed a dialog); otherwise the game closes.</td></tr>
+          </tbody>
+        </table>
+        <p><code>launch.visit</code> is filled in when the game was opened from a friend's
+        profile (the “Visit” button).</p>
+
+        <h2 id="example">5. A minimal game</h2>
+<pre tabindex="0"><code>// game.js
+AxoGames.ready().then(async (info) =&gt; {
+  document.documentElement.classList.toggle("dark", info.dark);
+  const me = await AxoGames.getPlayer();
+  document.getElementById("hi").textContent = "Hi, @" + me.handle + "!";
+
+  document.getElementById("score").onclick = async () =&gt; {
+    await AxoGames.submitScore(42);
+    const top = await AxoGames.getRanking({ scope: "friends", period: "week" });
+    showRanking(top);
+  };
+});
+
+AxoGames.onBack(() =&gt; closeOpenDialog()); // true if it closed something</code></pre>
+        <p>Use <code>textContent</code> to show names and other people's text, never
+        <code>innerHTML</code>.</p>
+
+        <h2 id="live">6. Live matches</h2>
+        <p>For real-time games where the server decides everything (like Axo Arena). It needs
+        the <code>"match"</code> permission and a match server for the game. The game still has
+        no network: the app opens the authenticated connection and only relays messages.</p>
+<pre tabindex="0"><code>AxoGames.match.onMessage((msg) =&gt; {
+  if (msg.t === "link") return showOffline(!msg.up); // from the app itself
+  draw(msg);                                         // from the game's server
+});
+await AxoGames.match.join();
+AxoGames.match.send({ t: "queue" });
+// ...
+AxoGames.match.leave();</code></pre>
+        <ul>
+          <li>Messages are JSON objects of up to 2 KB, both ways.</li>
+          <li>If the connection drops, the app reconnects on its own and reports it with
+          <code>{t: "link", up}</code>. Anything sent while it was down is lost: resend what
+          matters.</li>
+          <li>Results never come from the game: the server decides who won and what each player
+          gets.</li>
+        </ul>
+
+        <h2 id="scores">7. Scores and rankings</h2>
+        <ul>
+          <li><strong>client</strong>: the best score sent counts, up to a cap per game. The
+          ranking shows as <em>unverified</em>, because players can send any number.</li>
+          <li><strong>server</strong>: the server adds up points from the game's rules, with limits
+          against artificial point farming. That's how the farm, the pond, the snack bar,
+          Checkers, Chess and the Arena work.</li>
+          <li>Rankings exist for friends and for everyone, all-time and weekly (the week turns over
+          on Monday at midnight, Brasília time). Suspended or hidden accounts don't show up.</li>
+        </ul>
+
+        <h2 id="kit">8. Optional UI kit</h2>
+        <p>The kit (<code>axo-games-kit.js</code> and <code>axo-games-kit.css</code>) brings the
+        look of Axo's games: light and dark themes, top bar, tabs, dialogs, notices, ranking,
+        two-language text and synthesized sounds. It's optional: copy both files into your
+        game's folder if you want it.</p>
+
+        <h2 id="submit">9. Submitting your game</h2>
+        <p>For now, games ship with the app, and the Axo team reviews each one first. To
+        propose yours, open an issue in the
+        <a href="https://github.com/ArchLingmo/archlingmo.github.io/issues">ArchLingmo repository</a>
+        with a title starting with “[Game]” and a link to the code.</p>
+        <p>In the review we check that:</p>
+        <ul>
+          <li>The name, characters and art are your own. Games in the same genre as others are
+          welcome; copies of existing games are not.</li>
+          <li>There's no tracking, ads or data collection.</li>
+          <li>It works with the package's files only.</li>
+          <li>It asks only for the permissions it uses.</li>
+          <li>The text is in Portuguese and English, and it works in light and dark themes.</li>
+          <li>Games with <code>"scoring": "server"</code> or live matches need rules on the
+          server; in those cases we'll work out the server side with you.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <img src="../assets/mark.svg" alt="" width="28" height="28">
+      <p>ArchLingmo · Axo</p>
+    </div>
+    <nav class="footer-links">
+      <a href="en.html">Axo</a>
+      <a href="terms.html">Terms and privacy</a>
+      <a href="sdk.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+    </nav>
+  </footer>
+</body>
+</html>
