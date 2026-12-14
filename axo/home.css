@@ -147,6 +147,8 @@ h1 span { display: block; color: #BDEBFF; }
 .games p { align-self: start; margin: 4px 0 0; color: var(--muted); font-size: 16px; }
 .games .new { position: absolute; top: -10px; inset-inline-end: 14px; padding: 2px 10px; border-radius: 99px;
   background: var(--pink); color: #fff; font-size: 13px; font-weight: 700; }
+.new-tag { display: inline-block; margin-bottom: 10px; padding: 2px 10px; border-radius: 99px;
+  background: var(--pink); color: #fff; font-size: 13px; font-weight: 700; }
 figure { margin: 0; }
 .window img { width: 100%; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow); }
 .phone { justify-self: center; }
