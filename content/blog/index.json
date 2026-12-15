@@ -1,6 +1,30 @@
 {
  "posts": [
   {
+   "slug": "axo-0-16-1",
+   "kind": "app",
+   "date": "2026-12-14",
+   "version": "0.16.1",
+   "status": "past",
+   "codename": "axo",
+   "symbol": "Ax",
+   "number": 0,
+   "color": "#2779FF",
+   "cover": "screenshots/axo/liberar-aparelho.jpg",
+   "i18n": {
+    "pt_BR": {
+     "title": "Axo 0.16.1: o celular e o computador na mesma conta",
+     "element": "Axo",
+     "summary": "Quem já usa o Axo no celular pode usar no computador, e o contrário, sem perder nenhuma conversa. O aparelho que você já tem libera o novo depois de conferir um código."
+    },
+    "en_US": {
+     "title": "Axo 0.16.1: your phone and your computer on one account",
+     "element": "Axo",
+     "summary": "If you already use Axo on your phone you can use it on your computer, and the other way round, without losing a single conversation. The device you already have lets the new one in after you compare a code."
+    }
+   }
+  },
+  {
    "slug": "silicio",
    "date": "2026-10-29",
    "version": "2026.10.29",

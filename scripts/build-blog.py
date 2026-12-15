@@ -19,6 +19,10 @@ Front matter (between two "---" lines, one "key: value" per line):
     /etc/lingmo-release), element (its name in the post's language), symbol, number,
     color, version, status (current | upcoming | past), cover (an image path), summary
 The element's symbol and number are checked against the periodic table below.
+
+App news (an Axo release, for example) set "kind: app" and skip codename, number and
+status: element is the app's name and symbol its short mark on the tile, which shows the
+version where a release shows its atomic number. They are never the featured release.
 """
 import json
 import re
@@ -35,6 +39,7 @@ DEFAULT_LANG = "pt_BR"
 FEEDS = {"pt_BR": ("feed.xml", "ArchLingmo: Novidades", "pt-BR"),
          "en_US": ("feed.en.xml", "ArchLingmo: News", "en")}
 REQUIRED = ["title", "date", "codename", "element", "symbol", "number", "version", "status", "cover", "summary"]
+REQUIRED_APP = ["title", "date", "element", "symbol", "version", "cover", "summary"]
 TRANSLATED = ["title", "element", "summary"]
 
 # codename -> (symbol, atomic number); add the element before naming a release after it
@@ -77,7 +82,14 @@ def load_posts():
         if not re.fullmatch(r"[a-z0-9-]+", slug):
             sys.exit(f"{path}: the file name is the URL; use a-z, 0-9 and -")
         meta = front_matter(path)
-        missing = [k for k in REQUIRED if not meta.get(k)]
+        app = meta.get("kind") == "app"
+        if app:
+            meta.setdefault("codename", slug.split("-")[0])
+            meta.setdefault("number", "0")
+            meta.setdefault("status", "past")
+        elif meta.get("kind"):
+            sys.exit(f"{path}: kind is app, or leave it out for a release")
+        missing = [k for k in (REQUIRED_APP if app else REQUIRED) if not meta.get(k)]
         if missing:
             sys.exit(f"{path}: missing {', '.join(missing)}")
         try:
@@ -85,9 +97,12 @@ def load_posts():
         except ValueError:
             sys.exit(f"{path}: date must be YYYY-MM-DD")
         expected = ELEMENTS.get(meta["codename"])
-        if not expected:
+        if app:
+            if meta["status"] != "past":
+                sys.exit(f"{path}: app news have no status")
+        elif not expected:
             sys.exit(f"{path}: unknown element codename {meta['codename']!r} (add it to ELEMENTS)")
-        if (meta["symbol"], int(meta["number"])) != expected:
+        elif (meta["symbol"], int(meta["number"])) != expected:
             sys.exit(f"{path}: {meta['codename']} is {expected[0]} {expected[1]}, "
                      f"not {meta['symbol']} {meta['number']}")
         if meta["status"] not in ("current", "upcoming", "past"):
@@ -103,6 +118,7 @@ def load_posts():
 
         posts.append({
             "slug": slug,
+            **({"kind": "app"} if app else {}),
             "date": meta["date"],
             "version": meta["version"],
             "status": meta["status"],

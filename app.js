@@ -515,12 +515,14 @@ function formatDate(date) {
   }
 }
 
-// A periodic table cell: atomic number, symbol, name
+// A periodic table cell: atomic number, symbol, name (an app's news show its version instead)
 function elementTile(post, extraClass = "") {
   const text = postText(post);
+  const app = post.kind === "app";
+  const label = app ? `${text.element} ${post.version}` : t("element.label", { name: text.element, number: post.number });
   return `<span class="element ${extraClass}" style="--el:${escapeHtml(post.color || "#2779FF")}" role="img"
-      aria-label="${escapeHtml(t("element.label", { name: text.element, number: post.number }))}">
-    <span class="el-number" aria-hidden="true">${escapeHtml(post.number)}</span>
+      aria-label="${escapeHtml(label)}">
+    <span class="el-number" aria-hidden="true">${escapeHtml(app ? post.version : post.number)}</span>
     <span class="el-symbol" aria-hidden="true">${escapeHtml(post.symbol)}</span>
     <span class="el-name" aria-hidden="true">${escapeHtml(text.element)}</span>
   </span>`;
