@@ -66,7 +66,8 @@
         <p>Axo is an end-to-end encrypted messenger for Android and the Lingmo desktop.
         These terms explain what is allowed, what the Axo team can do when a rule is
         broken, and what happens to your data. By creating an account, you confirm
-        that you are at least 16 years old and accept these terms.</p>
+        that you are at least 16 years old, or 13 to 15 with your guardian's approval
+        (section 6), and accept these terms.</p>
         <h2 id="what-is-prohibited">1. What is prohibited</h2>
         <p>Zero tolerance. You may not post, send, request or share:</p>
         <ul>
@@ -131,6 +132,16 @@
         (the text, the attachment if there is one, who sent it and when). The app
         asks you to confirm first. Only the reported message is sent, not the whole
         conversation.</p>
+        <h3>Conversations of supervised accounts (13 to 15)</h3>
+        <p>When a supervised account receives a message, <strong>its device</strong>, after
+        decrypting it, sends the text and the photo (if any) to the server, which asks
+        an AI (the Tribunal Vivo, below) to look for signs of risk: grooming, sexual
+        content, bullying, encouraging self-harm, drugs, violence or scams. If there is
+        a risk, the guardian gets an alert with <strong>the category and the @ of who sent
+        it, never the content</strong>. The content is not stored: it is checked and
+        discarded. Messages from the guardian and from official accounts are not
+        checked. Anyone talking to a supervised account sees a notice that the
+        conversation is checked by AI.</p>
         <h3>Social content: not encrypted</h3>
         <p>Public and semi-public content is <strong>not end-to-end encrypted</strong>:</p>
         <ul>
@@ -139,12 +150,20 @@
         <li>testimonials;</li>
         <li>community names, descriptions, photos and member lists.</li>
         </ul>
-        <p>The server can see this content, and it is moderated in three ways:</p>
+        <p>The server can see this content, and it is moderated in four ways:</p>
         <ol>
         <li><strong>Automatic filter</strong>: text with prohibited terms is blocked.</li>
+        <li><strong>Tribunal Vivo</strong>: an artificial intelligence (Anthropic's Claude model)
+        reads what is published and takes down hate, pornography and anything else
+        section 1 prohibits. Text goes out at once and is checked right after;
+        photos and videos wait for the check, a few seconds, before they show up.
+        It also checks reports. When it takes something down, the author gets a
+        notice explaining why and can <strong>ask the Axo team for a review</strong>. When in
+        doubt, it doesn't decide: the item goes to the team.</li>
         <li><strong>User reports</strong>: anyone can report. After a few reports the item is
         hidden until it is reviewed. Reports of child abuse hide the item at once.</li>
-        <li><strong>Human review</strong>: the Axo team reviews reports and decides.</li>
+        <li><strong>Human review</strong>: the Axo team reviews reports, review requests and
+        doubtful cases, and decides.</li>
         </ol>
         <h2 id="the-official-axo-account">4. The official Axo account</h2>
         <p>Every account is automatically connected to the <strong>official Axo account</strong> as a
@@ -161,8 +180,15 @@
         responsible is banned.</p>
         <h2 id="who-can-join">6. Who can join</h2>
         <ul>
-        <li><strong>Minimum age: 16.</strong> At sign-up you declare that you are 16 or older.
-        Accounts found to belong to someone under 16 are removed.</li>
+        <li><strong>Age: 16 or older, or 13 to 15 with a guardian.</strong> Children under 13 can't
+        have an account. From 13 to 15, the account opens only after a father,
+        mother or legal guardian approves it in their own Axo, with two-step
+        verification turned on; if nobody approves it within 7 days, the sign-up is
+        deleted. Until 16, the guardian approves new friends and communities, sees
+        the account's contacts and communities and gets the safety alerts. <strong>They
+        never see the messages.</strong> A supervised account can't be a guardian.
+        Accounts found to belong to someone under 13, or to someone 13 to 15
+        without a guardian, are removed.</li>
         <li><strong>Some countries are blocked.</strong> To hold back bots and attacks, you can't
         sign up, sign in on a new device, or ask for e-mail codes from connections
         (IP addresses) in a few countries where most attacks come from. The country
@@ -225,6 +251,12 @@
         codes are stored only as hashes.</li>
         <li><strong>Moderation</strong>: reports, reported messages, evidence, and suspension and
         ban records.</li>
+        <li><strong>Tribunal Vivo</strong>: the AI's decisions (the kind of item, the category and
+        the explanation, without the content) and the notices to the author, kept
+        for 6 months.</li>
+        <li><strong>Supervised accounts</strong>: the month and year of birth (only to know when
+        supervision ends, at 16), who the guardian is and the approval requests.
+        Safety alerts are kept for 90 days.</li>
         <li><strong>Invites</strong>: who invited whom and the active invites (the server keeps
         only a hash of the link). If you invite someone by e-mail, the address is
         used to send the invite.</li>
@@ -277,6 +309,14 @@
         infrastructure providers (servers and cloud storage) working for Axo. Data is
         only handed to authorities when the law requires it, or in the case described
         in section 5. If you sign in with Google, Google learns that you signed in to Axo.</p>
+        <p>For the AI checks (the Tribunal Vivo and the alerts of supervised accounts),
+        the content being checked is sent to <strong>Anthropic</strong>, a United States company
+        that provides the Claude model. This is an international data transfer (LGPD,
+        art. 33) to a provider that processes the data only to give the answer and,
+        under its commercial terms, does not use it to train models. Only what is
+        being checked goes: the text (for a profile, the name and bio) and downsized
+        photos or a few frames of a video. Your e-mail and who you are never go with
+        it.</p>
         <h3>How to export</h3>
         <p>You can export your data whenever you want, in <strong>Settings &gt; Export my
         data</strong> (“Exportar meus dados”) in the app. The export contains:</p>
@@ -325,6 +365,8 @@
         data</strong> in the app settings;</li>
         <li><strong>know who</strong> your data is shared with;</li>
         <li><strong>withdraw consent</strong> where processing is based on it;</li>
+        <li><strong>ask for a review</strong> of a decision made only by the AI (art. 20): use <strong>Ask
+        for a review</strong> on the Tribunal Vivo notice;</li>
         <li><strong>complain</strong> to the National Data Protection Authority (ANPD).</li>
         </ul>
         <p>You can do many of these yourself in the app (edit your profile, delete

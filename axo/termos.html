@@ -66,8 +66,8 @@
         <p>O Axo é um mensageiro com criptografia de ponta a ponta para Android e para
         o desktop Lingmo. Estes termos explicam o que é permitido, o que a equipe do
         Axo pode fazer quando uma regra é quebrada e o que acontece com os seus
-        dados. Ao criar uma conta, você declara ter pelo menos 16 anos e aceita
-        estes termos.</p>
+        dados. Ao criar uma conta, você declara ter pelo menos 16 anos, ou de 13 a
+        15 anos com a aprovação do seu responsável (seção 6), e aceita estes termos.</p>
         <h2 id="o-que-e-proibido">1. O que é proibido</h2>
         <p>Tolerância zero. Não é permitido publicar, enviar, pedir ou divulgar:</p>
         <ul>
@@ -132,6 +132,16 @@
         equipe do Axo (o texto, o anexo, se houver, quem enviou e quando). O app pede
         a sua confirmação antes. Só a mensagem denunciada é enviada, não a conversa
         inteira.</p>
+        <h3>Conversas de contas supervisionadas (13 a 15 anos)</h3>
+        <p>Quando uma conta supervisionada recebe uma mensagem, o <strong>aparelho dela</strong>,
+        depois de decifrar, envia o texto e a foto (se houver) ao servidor, que pede
+        a uma IA (o Tribunal Vivo, abaixo) para procurar sinais de risco: aliciamento,
+        conteúdo sexual, bullying, incentivo a se machucar, drogas, violência ou
+        golpe. Se houver risco, o responsável recebe um alerta com <strong>a categoria e o
+        @ de quem mandou, nunca o conteúdo</strong>. O conteúdo não fica guardado: é
+        analisado e descartado. As mensagens do próprio responsável e das contas
+        oficiais não são analisadas. Quem conversa com uma conta supervisionada vê um
+        aviso de que a conversa é analisada por IA.</p>
         <h3>Conteúdo social: não é cifrado</h3>
         <p>O conteúdo público ou semipúblico <strong>não é cifrado de ponta a ponta</strong>:</p>
         <ul>
@@ -140,13 +150,21 @@
         <li>depoimentos;</li>
         <li>nome, descrição, foto e lista de membros das comunidades.</li>
         </ul>
-        <p>Esse conteúdo fica visível para o servidor e é moderado de três formas:</p>
+        <p>Esse conteúdo fica visível para o servidor e é moderado de quatro formas:</p>
         <ol>
         <li><strong>Filtro automático</strong>: textos com termos proibidos são barrados.</li>
+        <li><strong>Tribunal Vivo</strong>: uma inteligência artificial (o modelo Claude, da
+        Anthropic) lê o que é publicado e tira do ar ódio, pornografia e o resto
+        do que a seção 1 proíbe. Textos saem na hora e são analisados logo
+        depois; fotos e vídeos esperam a análise, de alguns segundos, antes de
+        aparecer. Ela também analisa as denúncias. Quando tira algo do ar, o autor
+        recebe um aviso explicando o motivo e pode <strong>pedir revisão</strong> à equipe do
+        Axo. Na dúvida, ela não decide: o item vai para a equipe.</li>
         <li><strong>Denúncias</strong>: qualquer pessoa pode denunciar. Depois de algumas
         denúncias o item fica escondido até ser revisado. Denúncias de abuso
         infantil escondem o item na hora.</li>
-        <li><strong>Revisão humana</strong>: a equipe do Axo revisa as denúncias e decide.</li>
+        <li><strong>Revisão humana</strong>: a equipe do Axo revisa as denúncias, os pedidos de
+        revisão e os casos de dúvida, e decide.</li>
         </ol>
         <h2 id="a-conta-oficial-do-axo">4. A conta oficial do Axo</h2>
         <p>Toda conta é ligada automaticamente à <strong>conta oficial do Axo</strong>, como amiga.
@@ -162,8 +180,15 @@
         Brasil: SaferNet Brasil e Polícia Federal. A conta responsável é banida.</p>
         <h2 id="quem-pode-entrar">6. Quem pode entrar</h2>
         <ul>
-        <li><strong>Idade mínima: 16 anos.</strong> No cadastro você declara ter 16 anos ou mais.
-        Contas de pessoas com menos de 16 anos são removidas quando descobertas.</li>
+        <li><strong>Idade: 16 anos ou mais, ou de 13 a 15 com um responsável.</strong> Menores de
+        13 anos não podem ter conta. De 13 a 15 anos, a conta só abre depois que o
+        pai, a mãe ou o responsável legal aprova no Axo dele, com a verificação em
+        duas etapas ligada; se ninguém aprovar em 7 dias, o cadastro é apagado. Até
+        os 16 anos, o responsável aprova amizades e comunidades novas, vê os
+        contatos e as comunidades da conta e recebe os alertas de segurança. <strong>Ele
+        nunca vê as mensagens.</strong> Uma conta supervisionada não pode ser responsável
+        por outra. Contas de menores de 13 anos, ou de 13 a 15 sem responsável, são
+        removidas quando descobertas.</li>
         <li><strong>Alguns países bloqueados.</strong> Para conter robôs e ataques, não dá para
         criar conta, entrar num aparelho novo nem pedir códigos por e-mail a partir
         de conexões (endereço IP) de alguns países de onde vem a maior parte dos
@@ -226,6 +251,11 @@
         recuperação ficam só como hash.</li>
         <li><strong>Moderação</strong>: denúncias, mensagens denunciadas, provas e registros de
         suspensão e banimento.</li>
+        <li><strong>Tribunal Vivo</strong>: as decisões da IA (o tipo do item, a categoria e a
+        explicação, sem o conteúdo) e os avisos ao autor, guardados por 6 meses.</li>
+        <li><strong>Contas supervisionadas</strong>: o mês e o ano de nascimento (só para saber
+        quando a supervisão acaba, aos 16), quem é o responsável e os pedidos de
+        aprovação. Os alertas de segurança ficam 90 dias.</li>
         <li><strong>Convites</strong>: quem convidou quem e os convites ativos (o servidor guarda
         só um resumo do link). Se você convidar por e-mail, o endereço é usado
         para enviar o convite.</li>
@@ -281,6 +311,14 @@
         provedores de infraestrutura (servidores e armazenamento em nuvem) que
         trabalham para o Axo. Dados só são entregues a autoridades quando a lei
         exige ou no caso da seção 5. Se você entra com o Google, o Google fica sabendo que você entrou no Axo.</p>
+        <p>Para a análise por IA (o Tribunal Vivo e os alertas das contas
+        supervisionadas), o conteúdo analisado é enviado à <strong>Anthropic</strong>, empresa dos
+        Estados Unidos que fornece o modelo Claude. É uma transferência internacional
+        de dados (LGPD, art. 33), feita com um fornecedor que trata os dados só para
+        dar a resposta e, pelos termos comerciais dele, não os usa para treinar
+        modelos. Só vai o que está sendo analisado: o texto (num perfil, o nome e a
+        bio) e fotos reduzidas ou alguns quadros de um vídeo. O seu e-mail e quem
+        você é nunca vão junto.</p>
         <h3>Como exportar</h3>
         <p>Você pode exportar os seus dados quando quiser, em <strong>Configurações &gt;
         Exportar meus dados</strong> no app. A exportação traz:</p>
@@ -327,6 +365,8 @@
         meus dados</strong> nas configurações do app;</li>
         <li><strong>saber com quem</strong> os dados são compartilhados;</li>
         <li><strong>retirar o consentimento</strong> quando ele for a base do tratamento;</li>
+        <li><strong>pedir revisão</strong> de uma decisão tomada só pela IA (art. 20): use <strong>Pedir
+        revisão</strong> no aviso do Tribunal Vivo;</li>
         <li><strong>reclamar</strong> à Autoridade Nacional de Proteção de Dados (ANPD).</li>
         </ul>
         <p>Muita coisa você faz sozinho no app (editar perfil, apagar publicações,
