@@ -1,0 +1,38 @@
+/* The cookie question (analytics.js), on every page: home.css and style.css
+ * share the names of most colours */
+.consent {
+  position: fixed;
+  inset: auto 16px 16px 16px;
+  z-index: 8;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line, var(--border));
+  border-radius: 16px;
+  box-shadow: var(--shadow, var(--elev-3));
+  font-size: 16px;
+}
+.consent p { margin: 0; flex: 1 1 320px; }
+.consent div { display: flex; gap: 10px; }
+/* Both answers look the same: none is pushed on the visitor */
+.consent a { color: var(--link); }
+.consent button {
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 2px solid var(--link);
+  border-radius: 22px;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.aslink { padding: 0; border: 0; background: none; color: var(--link); font: inherit; text-decoration: underline; cursor: pointer; }
+.footer-links .aslink { color: var(--muted); text-decoration: none; }
+.footer-links .aslink:hover { color: var(--text); }
