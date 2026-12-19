@@ -3,7 +3,7 @@
 // the site measures nothing and shows no notice.
 (function () {
   var ID = "G-D0NTNE7KSD"; // from Analytics > Admin > Data streams
-  if (!/^G-[A-Z0-9]+$/.test(ID) || location.hostname !== "archlingmo.github.io") return;
+  if (!/^G-[A-Z0-9]+$/.test(ID) || ["archlingmo.github.io", "axomsn.dev2learn.com"].indexOf(location.hostname) < 0) return;
 
   var KEY = "axo-analytics";
   var here = document.currentScript.src;
@@ -44,7 +44,9 @@
       var name = c.split("=")[0].trim();
       if (name.indexOf("_ga") === 0) {
         document.cookie = name + "=; path=/; max-age=0";
-        document.cookie = name + "=; path=/; domain=" + location.hostname + "; max-age=0";
+        // Google picks the widest domain the browser takes: clear them all
+        for (var d = location.hostname; d; d = d.split(".").slice(1).join("."))
+          document.cookie = name + "=; path=/; domain=" + d + "; max-age=0";
       }
     });
   }
